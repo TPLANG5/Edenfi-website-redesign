@@ -42,7 +42,7 @@ export default function Footer() {
     <footer id="footer" className="overflow-hidden bg-black px-5 pt-24 text-white md:px-6 md:pt-[110px]">
       <div className="mx-auto max-w-[1250px]">
         <div className="grid gap-14 md:grid-cols-[1.1fr_1.5fr_1.1fr_1fr_auto] md:gap-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease }}>
+          <motion.div data-reveal initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease }}>
             <p className="text-[40px] font-extrabold leading-none tracking-[-0.05em]">Edenfi</p>
             <p className="mt-3 text-[15px] text-white/65">United Kingdom</p>
           </motion.div>
@@ -51,7 +51,7 @@ export default function Footer() {
             <motion.nav
               key={c.title}
               aria-label={c.title}
-              initial={{ opacity: 0, y: 30 }}
+              data-reveal initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.9, ease, delay: 0.1 + ci * 0.1 }}
@@ -72,7 +72,7 @@ export default function Footer() {
 
           <motion.div
             className="flex flex-col items-start md:items-center"
-            initial={{ opacity: 0, scale: 0.9, y: 30 }}
+            data-reveal initial={{ opacity: 0, scale: 0.9, y: 30 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease, delay: 0.3 }}
@@ -94,7 +94,7 @@ export default function Footer() {
       {/* oversized wordmark rises letter by letter; the container is what gets observed, since the clipped letters sit outside it until they move */}
       <motion.div
         aria-hidden="true"
-        initial="hidden"
+        data-reveal initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "0px 0px -5% 0px" }}
         transition={{ staggerChildren: 0.07 }}

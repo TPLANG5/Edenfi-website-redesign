@@ -50,7 +50,7 @@ export function Words({
           >
             <motion.span
               className="inline-block will-change-transform"
-              initial={{ y: "120%", rotate: 4 }}
+              data-reveal initial={{ y: "120%", rotate: 4 }}
               animate={show ? { y: "0%", rotate: 0 } : undefined}
               transition={{ duration: 0.95, ease, delay: delay + idx * stagger }}
             >
@@ -105,7 +105,7 @@ export function FadeUp({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y, filter: "blur(6px)" }}
+      data-reveal initial={{ opacity: 0, y, filter: "blur(6px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}
       transition={{ duration: 0.95, ease, delay }}

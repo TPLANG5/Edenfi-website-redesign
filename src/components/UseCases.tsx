@@ -20,7 +20,7 @@ function Photo({ src, alt, delay }: { src: string; alt: string; delay: number })
     <motion.div
       ref={ref}
       className="relative aspect-[359/387] overflow-hidden rounded-[22px] bg-[#e4e4e4]"
-      initial={{ clipPath: "inset(100% 0% 0% 0% round 22px)" }}
+      data-reveal initial={{ clipPath: "inset(100% 0% 0% 0% round 22px)" }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0% round 22px)" }}
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}
       transition={{ duration: 1.2, ease, delay }}

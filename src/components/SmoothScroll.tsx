@@ -5,6 +5,38 @@ import Lenis from "lenis";
 import { MotionConfig } from "motion/react";
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
+  // Scroll reveals depend on IntersectionObserver, which never reports inside
+  // some embedded viewers. A sentinel in the viewport tells us whether it
+  // works here; if it stays silent, show the page at rest rather than empty.
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") {
+      document.documentElement.classList.add("motion-stalled");
+      return;
+    }
+    const probe = document.createElement("div");
+    probe.setAttribute("aria-hidden", "true");
+    probe.style.cssText = "position:fixed;top:0;left:0;width:2px;height:2px;pointer-events:none;opacity:0";
+    document.body.appendChild(probe);
+
+    let fired = false;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) fired = true;
+    });
+    io.observe(probe);
+
+    const t = window.setTimeout(() => {
+      if (!fired) document.documentElement.classList.add("motion-stalled");
+      io.disconnect();
+      probe.remove();
+    }, 1500);
+
+    return () => {
+      window.clearTimeout(t);
+      io.disconnect();
+      probe.remove();
+    };
+  }, []);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95 });

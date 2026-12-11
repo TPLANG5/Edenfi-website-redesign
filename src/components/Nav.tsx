@@ -28,7 +28,7 @@ export default function Nav() {
   return (
     <motion.header
       className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-4 md:top-6"
-      initial={{ y: -90, opacity: 0 }}
+      data-reveal initial={{ y: -90, opacity: 0 }}
       animate={{ y: hidden ? -130 : 0, opacity: 1 }}
       transition={{ duration: 0.9, ease, delay: hidden ? 0 : 0.15 }}
     >

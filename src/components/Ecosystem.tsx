@@ -38,7 +38,7 @@ function AccountRows() {
       {rows.map((r, i) => (
         <motion.div
           key={r.code}
-          initial={{ opacity: 0, x: 44 }}
+          data-reveal initial={{ opacity: 0, x: 44 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "0px 0px -10% 0px" }}
           transition={{ duration: 0.8, ease, delay: 0.25 + i * 0.1 }}
@@ -67,7 +67,7 @@ function AccountRows() {
             {blip?.i === i && (
               <motion.span
                 key={blip.n}
-                initial={{ opacity: 0, y: 8, scale: 0.8 }}
+                data-reveal initial={{ opacity: 0, y: 8, scale: 0.8 }}
                 animate={{ opacity: 1, y: -6, scale: 1 }}
                 exit={{ opacity: 0, y: -22 }}
                 transition={{ duration: 0.5, ease }}

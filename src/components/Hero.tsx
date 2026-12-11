@@ -33,7 +33,7 @@ function NotifChip({
   return (
     <motion.div
       className={`absolute z-20 ${className}`}
-      initial={{ opacity: 0, y: 36, x: from === "left" ? -40 : 40, scale: 0.9 }}
+      data-reveal initial={{ opacity: 0, y: 36, x: from === "left" ? -40 : 40, scale: 0.9 }}
       animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
       transition={{ type: "spring", stiffness: 120, damping: 17, delay }}
     >
@@ -52,7 +52,7 @@ function NotifChip({
             <motion.span
               key={i}
               className="block"
-              initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+              data-reveal initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
               transition={{ duration: 0.45, ease }}
@@ -87,7 +87,7 @@ export default function Hero() {
       <motion.div style={{ y: skyY }} className="absolute inset-x-0 -top-[2%] h-[114%]">
         <motion.div
           className="absolute inset-0"
-          initial={{ scale: 1.16 }}
+          data-reveal initial={{ scale: 1.16 }}
           animate={{ scale: 1 }}
           transition={{ duration: 3.2, ease }}
         >
@@ -97,10 +97,10 @@ export default function Hero() {
 
       {/* drifting clouds */}
       <motion.div aria-hidden="true" style={{ y: cloudAY }} className="pointer-events-none absolute inset-x-0 top-[1%] h-[525px] opacity-90">
-        <div className="cloud-a h-full w-full" />
+        <div className="cloud-a h-full w-full" style={{ backgroundImage: "url(/clouds-a.webp)" }} />
       </motion.div>
       <motion.div aria-hidden="true" style={{ y: cloudBY }} className="pointer-events-none absolute inset-x-0 top-[24%] h-[375px] opacity-80">
-        <div className="cloud-b h-full w-full" />
+        <div className="cloud-b h-full w-full" style={{ backgroundImage: "url(/clouds-b.webp)" }} />
       </motion.div>
 
       {/* headline */}
@@ -113,7 +113,7 @@ export default function Hero() {
         </h1>
         <motion.p
           className="mt-5 max-w-[560px] text-[16px] leading-relaxed text-white/95 [text-shadow:0_1px_18px_rgba(10,60,120,.25)] md:mt-7 md:text-[clamp(16px,1.25vw,19px)]"
-          initial={{ opacity: 0, y: 22, filter: "blur(6px)" }}
+          data-reveal initial={{ opacity: 0, y: 22, filter: "blur(6px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 1, ease, delay: 1 }}
         >
@@ -122,7 +122,7 @@ export default function Hero() {
         <motion.a
           href="#footer"
           className="breathe-ring group relative mt-8 inline-flex h-[64px] items-center gap-5 overflow-hidden rounded-full bg-orange px-9 text-[16px] font-bold text-white md:mt-10 md:h-[clamp(60px,5.2vw,76px)] md:gap-6 md:px-11"
-          initial={{ opacity: 0, scale: 0.8, y: 20 }}
+          data-reveal initial={{ opacity: 0, scale: 0.8, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 160, damping: 15, delay: 1.25 }}
           whileHover={{ y: -3, scale: 1.03 }}
@@ -141,7 +141,7 @@ export default function Hero() {
       {/* people */}
       <motion.div style={{ y: peopleY }} className="absolute bottom-0 left-1/2 z-10 w-[165%] -translate-x-1/2 md:left-[25.24%] md:w-[51.49%] md:translate-x-0">
         <motion.div
-          initial={{ y: "18%", opacity: 0, scale: 0.95 }}
+          data-reveal initial={{ y: "18%", opacity: 0, scale: 0.95 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
           transition={{ duration: 1.6, ease, delay: 0.55 }}
         >

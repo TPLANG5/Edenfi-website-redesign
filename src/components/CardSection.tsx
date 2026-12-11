@@ -20,7 +20,7 @@ function SpendChip() {
   }, []);
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30, scale: 0.92 }}
+      data-reveal initial={{ opacity: 0, y: 30, scale: 0.92 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true }}
       transition={{ type: "spring", stiffness: 120, damping: 16, delay: 0.6 }}
@@ -38,7 +38,7 @@ function SpendChip() {
         </div>
       </LayoutGroup>
       <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/20">
-        <motion.span key={i} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 2.2, ease: "linear" }} className="block h-full origin-left rounded-full bg-orange" />
+        <motion.span key={i} data-reveal initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 2.2, ease: "linear" }} className="block h-full origin-left rounded-full bg-orange" />
       </div>
       <p className="mt-2.5 text-[12px] text-white/80">Best rate found: {BALANCES[i].note}</p>
     </motion.div>
@@ -60,7 +60,7 @@ export default function CardSection() {
         <div className="pointer-events-none absolute left-[28.9%] top-[71.6%] h-[16.6%] w-[19.5%] overflow-hidden rounded-[6px]">
           <motion.div
             className="absolute -top-1/2 h-[200%] w-1/2 rotate-[18deg] bg-gradient-to-r from-transparent via-white/55 to-transparent mix-blend-soft-light"
-            initial={{ left: "-60%" }}
+            data-reveal initial={{ left: "-60%" }}
             animate={{ left: ["-60%", "130%"] }}
             transition={{ duration: 1.5, ease: "easeInOut", repeat: Infinity, repeatDelay: 4.2 }}
           />

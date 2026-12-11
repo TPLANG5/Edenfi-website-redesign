@@ -19,7 +19,7 @@ function Check({ delay }: { delay: number }) {
       <svg viewBox="0 0 24 24" className="size-[17px]" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <motion.path
           d="M5 12.5l4.5 4.5L19 7"
-          initial={{ pathLength: 0 }}
+          data-reveal initial={{ pathLength: 0 }}
           whileInView={{ pathLength: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, ease, delay }}
@@ -112,7 +112,7 @@ function Widget() {
           </div>
 
           <div className="relative my-4 flex h-12 items-center">
-            <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, ease, delay: 0.2 }} className="h-1 flex-1 origin-right rounded-full bg-orange" />
+            <motion.span data-reveal initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, ease, delay: 0.2 }} className="h-1 flex-1 origin-right rounded-full bg-orange" />
             <motion.button
               onClick={() => {
                 setTab(buy ? "Swap" : "Buy");
@@ -126,7 +126,7 @@ function Widget() {
             >
               <ArrowUpDown className="size-[18px]" />
             </motion.button>
-            <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, ease, delay: 0.2 }} className="h-1 flex-1 origin-left rounded-full bg-orange" />
+            <motion.span data-reveal initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, ease, delay: 0.2 }} className="h-1 flex-1 origin-left rounded-full bg-orange" />
           </div>
 
           <p className="text-[12px] text-[#555]">You receive</p>
@@ -169,12 +169,12 @@ function Widget() {
           >
             <AnimatePresence mode="wait" initial={false}>
               {status === "idle" && (
-                <motion.span key="i" initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -18, opacity: 0 }} transition={{ duration: 0.25 }}>
+                <motion.span key="i" data-reveal initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -18, opacity: 0 }} transition={{ duration: 0.25 }}>
                   {tab}
                 </motion.span>
               )}
               {status === "loading" && (
-                <motion.span key="l" initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -18, opacity: 0 }} className="flex items-center gap-2.5">
+                <motion.span key="l" data-reveal initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -18, opacity: 0 }} className="flex items-center gap-2.5">
                   <motion.svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }}>
                     <path d="M12 3a9 9 0 019 9" />
                   </motion.svg>
@@ -182,9 +182,9 @@ function Widget() {
                 </motion.span>
               )}
               {status === "done" && (
-                <motion.span key="d" initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -18, opacity: 0 }} className="flex items-center gap-2">
+                <motion.span key="d" data-reveal initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -18, opacity: 0 }} className="flex items-center gap-2">
                   <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <motion.path d="M5 12.5l4.5 4.5L19 7" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4 }} />
+                    <motion.path d="M5 12.5l4.5 4.5L19 7" data-reveal initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4 }} />
                   </svg>
                   {buy ? `${num(receive)} USDT received` : `${fmt(receive)} received`}
                 </motion.span>
@@ -197,7 +197,7 @@ function Widget() {
                 <motion.span
                   key={i}
                   aria-hidden="true"
-                  initial={{ x: 0, y: 0, opacity: 1, scale: 1, rotate: 0 }}
+                  data-reveal initial={{ x: 0, y: 0, opacity: 1, scale: 1, rotate: 0 }}
                   animate={{ x: Math.cos(p.a) * p.d, y: Math.sin(p.a) * p.d - 20, opacity: 0, scale: 0.4, rotate: p.r }}
                   transition={{ duration: 0.95, ease }}
                   className={`pointer-events-none absolute left-1/2 top-1/2 h-2.5 w-1.5 rounded-sm ${i % 3 === 0 ? "bg-orange" : i % 3 === 1 ? "bg-[#ffd166]" : "bg-[#22a247]"}`}
@@ -237,7 +237,7 @@ export default function Swap() {
               {["Buy and sell stablecoins", "Convert between supported currencies", "Clear confirmation at every step"].map((t, i) => (
                 <motion.li
                   key={t}
-                  initial={{ opacity: 0, x: -24 }}
+                  data-reveal initial={{ opacity: 0, x: -24 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                   transition={{ duration: 0.8, ease, delay: 0.1 + i * 0.12 }}
@@ -251,7 +251,7 @@ export default function Swap() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 70, rotateX: 14 }}
+            data-reveal initial={{ opacity: 0, y: 70, rotateX: 14 }}
             whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
             viewport={{ once: true, margin: "0px 0px -12% 0px" }}
             transition={{ duration: 1.1, ease }}
