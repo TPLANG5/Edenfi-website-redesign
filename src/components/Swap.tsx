@@ -165,7 +165,7 @@ function Widget() {
             onClick={run}
             disabled={status !== "idle"}
             whileTap={{ scale: 0.98 }}
-            className={`relative flex h-[52px] w-full items-center justify-center overflow-hidden rounded-[18px] text-[15px] font-bold text-white transition-colors duration-500 ${status === "done" ? "bg-[#1c9b4a]" : "bg-orange"}`}
+            className={`relative flex h-[56px] w-full items-center justify-center overflow-hidden rounded-[18px] text-[15px] font-bold text-white transition-colors duration-500 ${status === "done" ? "bg-[#1c9b4a]" : "bg-orange"}`}
           >
             <AnimatePresence mode="wait" initial={false}>
               {status === "idle" && (

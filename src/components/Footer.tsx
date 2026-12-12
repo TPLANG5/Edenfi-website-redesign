@@ -86,14 +86,14 @@ export default function Footer() {
             <div className="mt-5 flex w-[210px] flex-col gap-3 md:w-[249px]">
               <a
                 href="#top"
-                className="flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-2xl bg-[#1c1c1c] text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-[#2a2a2a]"
+                className="flex h-[56px] shrink-0 items-center justify-center gap-2.5 rounded-2xl bg-[#1c1c1c] text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-[#2a2a2a]"
               >
                 <Apple className="size-[18px]" />
                 Download on App Store
               </a>
               <a
                 href="#top"
-                className="flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-2xl bg-white text-[14px] font-semibold text-ink transition-transform duration-300 hover:scale-[1.03]"
+                className="flex h-[56px] shrink-0 items-center justify-center gap-2.5 rounded-2xl bg-white text-[14px] font-semibold text-ink transition-transform duration-300 hover:scale-[1.03]"
               >
                 <GooglePlay className="size-[18px]" />
                 Download on Google Play

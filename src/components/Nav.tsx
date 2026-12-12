@@ -62,7 +62,7 @@ export default function Nav() {
           type="button"
           onClick={openApp}
           whileTap={{ scale: 0.95 }}
-          className="group relative inline-flex h-[52px] items-center overflow-hidden rounded-[18px] bg-orange px-7 text-[14px] font-bold text-white"
+          className="group relative inline-flex h-[56px] items-center overflow-hidden rounded-[18px] bg-orange px-7 text-[14px] font-bold text-white"
         >
           <span className="relative z-10">Get the app</span>
           <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />

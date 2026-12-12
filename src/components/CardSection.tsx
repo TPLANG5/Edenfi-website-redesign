@@ -83,7 +83,7 @@ export default function CardSection() {
         <FadeUp delay={0.35} className="mt-7">
           <a
             href="#footer"
-            className="inline-flex h-[52px] items-center rounded-full bg-white px-7 text-[14px] font-bold text-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,.5)] transition-transform duration-300 hover:scale-[1.04]"
+            className="inline-flex h-[56px] items-center rounded-full bg-white px-7 text-[14px] font-bold text-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,.5)] transition-transform duration-300 hover:scale-[1.04]"
           >
             Open a free account
           </a>

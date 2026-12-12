@@ -127,7 +127,7 @@ export default function Hero() {
         <motion.button
           type="button"
           onClick={openApp}
-          className="breathe-ring group relative mt-8 inline-flex h-[52px] items-center gap-5 overflow-hidden rounded-full bg-orange px-8 text-[15px] font-bold text-white md:mt-10 md:gap-5 md:px-9"
+          className="breathe-ring group relative mt-8 inline-flex h-[56px] items-center gap-5 overflow-hidden rounded-full bg-orange px-8 text-[15px] font-bold text-white md:mt-10 md:gap-5 md:px-9"
           data-reveal initial={{ opacity: 0, scale: 0.8, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 160, damping: 15, delay: 1.25 }}

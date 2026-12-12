@@ -211,7 +211,7 @@ export function PillLink({ href, children, className = "" }: { href: string; chi
       <motion.a
         href={href}
         whileTap={{ scale: 0.96 }}
-        className={`group relative inline-flex h-[52px] items-center justify-center overflow-hidden rounded-full bg-orange px-7 text-[15px] font-bold text-white shadow-[0_12px_30px_-12px_rgba(233,132,56,.85)] transition-shadow duration-300 hover:shadow-[0_18px_40px_-10px_rgba(233,132,56,1)] ${className}`}
+        className={`group relative inline-flex h-[56px] items-center justify-center overflow-hidden rounded-full bg-orange px-7 text-[15px] font-bold text-white shadow-[0_12px_30px_-12px_rgba(233,132,56,.85)] transition-shadow duration-300 hover:shadow-[0_18px_40px_-10px_rgba(233,132,56,1)] ${className}`}
       >
         <span className="relative z-10">{children}</span>
         <span
