@@ -4,6 +4,12 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import { MotionConfig } from "motion/react";
 
+declare global {
+  interface Window {
+    __lenis?: { stop: () => void; start: () => void };
+  }
+}
+
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   // Scroll reveals depend on IntersectionObserver, which never reports inside
   // some embedded viewers. A sentinel in the viewport tells us whether it
@@ -40,6 +46,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95 });
+    // the dialog pauses this so the page cannot scroll underneath it
+    window.__lenis = lenis;
     let id = 0;
     const raf = (t: number) => {
       lenis.raf(t);

@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ChevronDown } from "./icons";
 import { ease } from "./ui";
+import { useAppDialog } from "./AppDialog";
 
 const links = [
   { label: "Products", href: "#ecosystem" },
@@ -12,6 +13,7 @@ const links = [
 ];
 
 export default function Nav() {
+  const { open: openApp } = useAppDialog();
   const { scrollY } = useScroll();
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -55,14 +57,15 @@ export default function Nav() {
           ))}
         </ul>
         <div className="flex-1" />
-        <motion.a
-          href="#footer"
+        <motion.button
+          type="button"
+          onClick={openApp}
           whileTap={{ scale: 0.95 }}
           className="group relative inline-flex h-[46px] items-center overflow-hidden rounded-[16px] bg-orange px-6 text-[14px] font-bold text-white md:h-[50px] md:rounded-[18px] md:px-7"
         >
           <span className="relative z-10">Get the app</span>
           <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-        </motion.a>
+        </motion.button>
       </nav>
     </motion.header>
   );

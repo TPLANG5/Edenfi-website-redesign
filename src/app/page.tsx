@@ -7,10 +7,11 @@ import Swap from "@/components/Swap";
 import CardSection from "@/components/CardSection";
 import UseCases from "@/components/UseCases";
 import Footer from "@/components/Footer";
+import AppDialogProvider from "@/components/AppDialog";
 
 export default function Home() {
   return (
-    <>
+    <AppDialogProvider>
       <ScrollProgress />
       <Nav />
       <main>
@@ -22,6 +23,6 @@ export default function Home() {
         <UseCases />
       </main>
       <Footer />
-    </>
+    </AppDialogProvider>
   );
 }

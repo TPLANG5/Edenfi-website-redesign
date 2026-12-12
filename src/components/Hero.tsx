@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { Apple, Bell, GooglePlay } from "./icons";
 import { Words, ease } from "./ui";
+import { useAppDialog } from "./AppDialog";
 
 type Note = { title: string; body: string };
 
@@ -68,6 +69,7 @@ function NotifChip({
 }
 
 export default function Hero() {
+  const { open: openApp } = useAppDialog();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const skyY = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
@@ -122,8 +124,9 @@ export default function Hero() {
         >
           Send and receive money globally, open multi-currency accounts, and manage your digital assets and stablecoins, all from one platform.
         </motion.p>
-        <motion.a
-          href="#footer"
+        <motion.button
+          type="button"
+          onClick={openApp}
           className="breathe-ring group relative mt-8 inline-flex h-[64px] items-center gap-5 overflow-hidden rounded-full bg-orange px-9 text-[16px] font-bold text-white md:mt-10 md:h-[clamp(60px,5.2vw,76px)] md:gap-6 md:px-11"
           data-reveal initial={{ opacity: 0, scale: 0.8, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -138,7 +141,7 @@ export default function Hero() {
             <GooglePlay className="size-[22px] transition-transform duration-300 group-hover:rotate-12" />
           </span>
           <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-        </motion.a>
+        </motion.button>
       </motion.div>
 
       {/* people */}
