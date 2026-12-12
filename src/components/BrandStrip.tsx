@@ -75,7 +75,7 @@ export default function BrandStrip() {
   return (
     <section
       aria-label="Our partners"
-      className="relative overflow-hidden bg-black py-9 md:py-[34px]"
+      className="relative overflow-hidden bg-black py-6 md:py-[22px]"
       onPointerEnter={() => slow.set(0.12)}
       onPointerLeave={() => slow.set(1)}
     >
