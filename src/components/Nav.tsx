@@ -37,7 +37,7 @@ export default function Nav() {
     >
       <nav
         aria-label="Primary"
-        className={`pointer-events-auto flex h-[60px] w-full max-w-[912px] items-center rounded-[22px] border pl-6 pr-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 md:h-[67px] md:rounded-[26px] md:pl-8 ${
+        className={`pointer-events-auto flex h-[68px] w-full max-w-[912px] items-center rounded-[22px] border pl-6 pr-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 md:rounded-[26px] md:pl-8 ${
           solid
             ? "border-white/10 bg-black/65 shadow-[0_18px_50px_-18px_rgba(0,0,0,.55)]"
             : "border-white/35 bg-white/20 shadow-[0_18px_50px_-24px_rgba(0,40,90,.35)]"
@@ -62,7 +62,7 @@ export default function Nav() {
           type="button"
           onClick={openApp}
           whileTap={{ scale: 0.95 }}
-          className="group relative inline-flex h-[46px] items-center overflow-hidden rounded-[16px] bg-orange px-6 text-[14px] font-bold text-white md:h-[50px] md:rounded-[18px] md:px-7"
+          className="group relative inline-flex h-[52px] items-center overflow-hidden rounded-[18px] bg-orange px-7 text-[14px] font-bold text-white"
         >
           <span className="relative z-10">Get the app</span>
           <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
