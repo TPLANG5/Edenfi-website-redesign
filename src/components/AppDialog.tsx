@@ -98,7 +98,7 @@ function Dialog({ onClose }: { onClose: () => void }) {
               onClick={onClose}
               whileHover={{ y: -3, scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
-              className="group relative mt-8 inline-flex h-[62px] items-center gap-5 overflow-hidden rounded-full bg-orange px-8 text-[16px] font-bold text-white md:mt-10"
+              className="group relative mt-8 inline-flex h-[64px] items-center gap-5 overflow-hidden rounded-full bg-orange px-8 text-[16px] font-bold text-white md:mt-10"
             >
               <span className="relative z-10">Download app</span>
               <span className="relative z-10 flex items-center gap-3.5">
