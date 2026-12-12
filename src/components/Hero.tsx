@@ -91,15 +91,18 @@ export default function Hero() {
           animate={{ scale: 1 }}
           transition={{ duration: 3.2, ease }}
         >
-          <Image src="/sky.webp" alt="" fill priority sizes="100vw" className="object-cover object-bottom [filter:saturate(1.12)_contrast(1.04)]" />
+          <Image src="/sky.webp" alt="" fill priority sizes="100vw" className="object-cover object-bottom" />
         </motion.div>
       </motion.div>
 
+      {/* 30% black over the sky, for the calmer tone in the design */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black/30" />
+
       {/* drifting clouds */}
-      <motion.div aria-hidden="true" style={{ y: cloudAY }} className="pointer-events-none absolute inset-x-0 top-[1%] h-[525px] opacity-90">
+      <motion.div aria-hidden="true" style={{ y: cloudAY }} className="pointer-events-none absolute inset-x-0 top-[1%] h-[525px] opacity-40">
         <div className="cloud-a h-full w-full" style={{ backgroundImage: "url(/clouds-a.webp)" }} />
       </motion.div>
-      <motion.div aria-hidden="true" style={{ y: cloudBY }} className="pointer-events-none absolute inset-x-0 top-[24%] h-[375px] opacity-80">
+      <motion.div aria-hidden="true" style={{ y: cloudBY }} className="pointer-events-none absolute inset-x-0 top-[24%] h-[375px] opacity-30">
         <div className="cloud-b h-full w-full" style={{ backgroundImage: "url(/clouds-b.webp)" }} />
       </motion.div>
 
@@ -139,7 +142,7 @@ export default function Hero() {
       </motion.div>
 
       {/* people */}
-      <motion.div style={{ y: peopleY }} className="absolute bottom-0 left-1/2 z-10 w-[165%] -translate-x-1/2 md:left-[24.25%] md:w-[55.12%] md:translate-x-0">
+      <motion.div style={{ y: peopleY }} className="absolute left-1/2 top-[46%] z-10 w-[150%] -translate-x-1/2 md:left-[23.6%] md:top-[56.66%] md:w-[52.62%] md:translate-x-0">
         <motion.div
           data-reveal initial={{ y: "18%", opacity: 0, scale: 0.95 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
@@ -150,7 +153,7 @@ export default function Hero() {
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 2.2 }}
             style={{ transformOrigin: "50% 100%" }}
           >
-            <Image src="/people.webp" alt="Two friends smiling at a phone together" width={2000} height={997} priority className="h-auto w-full" />
+            <Image src="/people.webp" alt="Two friends smiling at a phone together" width={2000} height={1429} priority className="h-auto w-full" />
           </motion.div>
         </motion.div>
       </motion.div>

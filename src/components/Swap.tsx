@@ -226,14 +226,14 @@ export default function Swap() {
           </FadeUp>
         </div>
 
-        <div className="mt-16 grid items-start gap-12 md:mt-[104px] md:grid-cols-2 md:gap-8 lg:gap-24">
+        <div className="mt-16 grid items-center gap-12 md:mt-[104px] md:grid-cols-2 md:gap-8 lg:gap-24">
           <div className="max-w-[540px]">
             <FadeUp>
               <p className="text-[20px] leading-[1.5] text-[#2b2b2b]">
                 Hold stablecoins for stability, then swap into the currency you need. The rate is on screen before you confirm, and the result lands in the account you choose.
               </p>
             </FadeUp>
-            <ul className="mt-10 space-y-6">
+            <ul className="mt-[72px] space-y-9">
               {["Buy and sell stablecoins", "Convert between supported currencies", "Clear confirmation at every step"].map((t, i) => (
                 <motion.li
                   key={t}
