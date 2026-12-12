@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView } from "motion/react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { AnimatedNumber, FadeUp, PillLink, Sparkles, Tilt, Words, ease } from "./ui";
 
 const money = (sym: string) => (n: number) => sym + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -101,6 +101,8 @@ function Card({ children, title, body, delay }: { children: React.ReactNode; tit
 }
 
 export default function Ecosystem() {
+  const reduced = useReducedMotion();
+
   return (
     <section id="ecosystem" className="bg-white px-5 pb-24 pt-24 md:px-6 md:pb-[130px] md:pt-[112px]">
       <div className="mx-auto max-w-[1250px]">
@@ -124,16 +126,24 @@ export default function Ecosystem() {
           <Card delay={0.12} title="Stablecoins" body="Buy, sell, and manage stablecoins with a simple, intuitive experience.">
             <motion.div whileHover="hover" className="relative h-[284px] overflow-hidden rounded-[20px] bg-white">
               <motion.div
-                variants={{ hover: { scale: 1.07, rotate: -3 } }}
+                variants={{ hover: { scale: 1.06 } }}
                 transition={{ type: "spring", stiffness: 160, damping: 16 }}
                 className="absolute inset-0"
               >
+                {/* the pair drifts at different rates, so the stack keeps shifting */}
                 <motion.div
-                  className="absolute inset-0"
-                  animate={{ y: [0, -12, 0], rotate: [0, 2.5, 0, -2.5, 0] }}
-                  transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute left-[8%] top-[10%] w-[55%]"
+                  animate={{ y: [0, -11, 0], rotate: [-7, -2, -7] }}
+                  transition={{ duration: 7.4, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <Image src="/ill/coins.webp" alt="Two iridescent stablecoins" fill sizes="(min-width: 768px) 400px, 90vw" className="object-cover" />
+                  <Image src="/ill/coin.webp" alt="" aria-hidden width={900} height={906} className="h-auto w-full opacity-90" />
+                </motion.div>
+                <motion.div
+                  className="absolute left-[33%] top-[27%] w-[60%]"
+                  animate={{ y: [0, -15, 0], rotate: [5, 10, 5] }}
+                  transition={{ duration: 6.2, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+                >
+                  <Image src="/ill/coin.webp" alt="Iridescent dollar stablecoins" width={900} height={906} className="h-auto w-full" />
                 </motion.div>
               </motion.div>
               <Sparkles
@@ -155,11 +165,21 @@ export default function Ecosystem() {
                 className="absolute inset-0"
               >
                 <motion.div
-                  className="absolute inset-0"
-                  animate={{ x: [0, 12, 0, -7, 0], y: [0, -11, 0, 6, 0], rotate: [0, -3, 0, 2, 0] }}
+                  className="absolute inset-0 flex items-center justify-center"
+                  animate={{ x: [0, 10, 0, -6, 0], y: [0, -9, 0, 5, 0] }}
                   transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <Image src="/ill/plane.webp" alt="A paper plane carrying a confirmed payment" fill sizes="(min-width: 768px) 400px, 90vw" className="object-cover" />
+                  {/* the supplied loop already carries the bounce, so this layer only drifts */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={reduced ? "/ill/plane-still.webp" : "/ill/plane.webp"}
+                    alt="A paper plane carrying a confirmed payment"
+                    width={448}
+                    height={448}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain"
+                  />
                 </motion.div>
               </motion.div>
               <Sparkles

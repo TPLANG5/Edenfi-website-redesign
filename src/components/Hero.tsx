@@ -81,7 +81,7 @@ export default function Hero() {
     <section
       ref={ref}
       id="top"
-      className="relative isolate h-[880px] overflow-hidden bg-[#3f86c1] md:aspect-[1981/1290] md:h-auto md:max-h-[1100px]"
+      className="relative isolate h-[880px] w-full overflow-hidden bg-[#3f86c1] md:aspect-[1981/1290] md:h-auto"
     >
       {/* sky */}
       <motion.div style={{ y: skyY }} className="absolute inset-x-0 -top-[2%] h-[114%]">
@@ -139,7 +139,7 @@ export default function Hero() {
       </motion.div>
 
       {/* people */}
-      <motion.div style={{ y: peopleY }} className="absolute bottom-0 left-1/2 z-10 w-[165%] -translate-x-1/2 md:left-[25.24%] md:w-[51.49%] md:translate-x-0">
+      <motion.div style={{ y: peopleY }} className="absolute bottom-0 left-1/2 z-10 w-[165%] -translate-x-1/2 md:left-[24.25%] md:w-[55.12%] md:translate-x-0">
         <motion.div
           data-reveal initial={{ y: "18%", opacity: 0, scale: 0.95 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
@@ -150,7 +150,7 @@ export default function Hero() {
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 2.2 }}
             style={{ transformOrigin: "50% 100%" }}
           >
-            <Image src="/people.webp" alt="Two friends smiling at a phone together" width={1020} height={462} priority className="h-auto w-full" />
+            <Image src="/people.webp" alt="Two friends smiling at a phone together" width={2000} height={965} priority className="h-auto w-full" />
           </motion.div>
         </motion.div>
       </motion.div>

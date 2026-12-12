@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
 
 const logos = [
-  { name: "Interswitch", src: "/logos/interswitch.webp", w: 145, h: 48 },
-  { name: "Barclays", src: "/logos/barclays.webp", w: 126, h: 32 },
-  { name: "Circle", src: "/logos/circle.webp", w: 126, h: 42 },
-  { name: "Foundervine", src: "/logos/foundervine.webp", w: 145, h: 27 },
+  { name: "Interswitch", src: "/logos/interswitch.webp", w: 141, h: 42 },
+  { name: "Barclays", src: "/logos/barclays.webp", w: 122, h: 26 },
+  { name: "Circle", src: "/logos/circle.webp", w: 122, h: 36 },
+  { name: "Foundervine", src: "/logos/foundervine.webp", w: 141, h: 21 },
 ];
 
 const wrap = (min: number, max: number, v: number) => {

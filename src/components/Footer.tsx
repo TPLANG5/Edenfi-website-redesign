@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { ArrowUpRight } from "./icons";
+import { Apple, ArrowUpRight, GooglePlay } from "./icons";
 import { Tilt, ease } from "./ui";
 
 const cols = [
@@ -78,7 +78,22 @@ export default function Footer() {
             transition={{ duration: 1, ease, delay: 0.3 }}
           >
             <QR />
-            <p className="mt-5 text-[19px] font-bold">Scan to download</p>
+            <div className="mt-5 flex w-[210px] flex-col gap-3 md:w-[249px]">
+              <a
+                href="#top"
+                className="flex items-center justify-center gap-2.5 rounded-2xl bg-[#1c1c1c] py-3.5 text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-[#2a2a2a]"
+              >
+                <Apple className="size-[18px]" />
+                Download on App Store
+              </a>
+              <a
+                href="#top"
+                className="flex items-center justify-center gap-2.5 rounded-2xl bg-white py-3.5 text-[14px] font-semibold text-ink transition-transform duration-300 hover:scale-[1.03]"
+              >
+                <GooglePlay className="size-[18px]" />
+                Download on Google Play
+              </a>
+            </div>
           </motion.div>
         </div>
 

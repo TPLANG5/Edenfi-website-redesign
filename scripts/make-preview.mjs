@@ -12,28 +12,23 @@ const walk = (d) => readdirSync(d).flatMap((f) => {
   return statSync(p).isDirectory() ? walk(p) : [p];
 });
 
+renameSync(join(OUT, "_next"), join(OUT, "assets"));
+
 const depth = (p) => p.split("/").length - 2; // folders below out/
 let changed = 0;
 for (const f of walk(OUT)) {
   if (!/\.(html|js|css)$/.test(f)) continue;
+  // CSS is served from a nested folder, so it needs a different climb than the page.
   const up = f.endsWith(".css") ? "../".repeat(depth(f)) || "./" : "./";
   const before = readFileSync(f, "utf8");
   const after = before
+    .replace(/_next\/static/g, "assets/static")
+    .replace(/_(buildManifest|ssgManifest|clientMiddlewareManifest)\.js/g, "$1.js")
     .replace(/url\(\/(?!\/)/g, `url(${up}`)
-    .replace(/(["'])\/((?:logos|ill|cases)\/|[\w-]+\.(?:webp|svg|ico))/g, `$1./$2`)
+    .replace(/(["'(])\/assets\//g, `$1${up}assets/`)
+    .replace(/(["'])\/((?:logos|ill|cases)\/|[\w-]+\.(?:webp|svg|ico))/g, `$1${up}$2`)
     .replace(/href="\/"/g, 'href="#top"');
   if (after !== before) { writeFileSync(f, after); changed++; }
-}
-
-// The artifact host reserves the "_" prefix, so the asset folder is renamed.
-renameSync(join(OUT, "_next"), join(OUT, "assets"));
-for (const f of walk(OUT)) {
-  if (!/\.(html|js|css)$/.test(f)) continue;
-  const before = readFileSync(f, "utf8");
-  const after = before
-    .replace(/_next\/static/g, "assets/static")
-    .replace(/_(buildManifest|ssgManifest|clientMiddlewareManifest)\.js/g, "$1.js");
-  if (after !== before) writeFileSync(f, after);
 }
 for (const f of walk(OUT)) {
   const base = f.split("/").pop();

@@ -52,7 +52,7 @@ export default function CardSection() {
   const scale = useTransform(scrollYProgress, [0, 0.45, 1], [1.14, 1.07, 1.07]);
 
   return (
-    <section ref={ref} className="relative isolate h-[780px] overflow-hidden bg-black md:aspect-[1981/1412] md:h-auto md:max-h-[1100px]">
+    <section ref={ref} className="relative isolate h-[780px] overflow-hidden bg-black w-full md:aspect-[1981/1412] md:h-auto">
       <motion.div style={{ y, scale }} className="absolute left-[44%] top-0 aspect-[1981/1412] h-full min-w-full -translate-x-1/2 md:left-1/2">
         <Image src="/card.webp" alt="A woman in an orange cap lies on a pool table holding an Edenfi card" fill sizes="100vw" className="object-cover" />
 
@@ -79,6 +79,14 @@ export default function CardSection() {
           <p className="mx-auto mt-5 max-w-[640px] text-[17px] leading-[1.55] text-white/90 md:text-[18px]">
             One card across your currencies. Edenfi picks the cheapest balance to spend from, or you choose it yourself before you tap.
           </p>
+        </FadeUp>
+        <FadeUp delay={0.35} className="mt-7">
+          <a
+            href="#footer"
+            className="inline-flex items-center rounded-full bg-white px-7 py-3.5 text-[14px] font-bold text-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,.5)] transition-transform duration-300 hover:scale-[1.04]"
+          >
+            Open a free account
+          </a>
         </FadeUp>
       </div>
     </section>
