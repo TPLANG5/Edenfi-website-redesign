@@ -5,6 +5,7 @@ import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ChevronDown } from "./icons";
 import { ease } from "./ui";
 import { useAppDialog } from "./AppDialog";
+import Image from "next/image";
 
 const links = [
   { label: "Products", href: "#ecosystem" },
@@ -42,8 +43,8 @@ export default function Nav() {
             : "border-white/35 bg-white/20 shadow-[0_18px_50px_-24px_rgba(0,40,90,.35)]"
         }`}
       >
-        <a href="#top" className="text-[28px] font-extrabold leading-none tracking-[-0.045em] text-white md:text-[31px]">
-          Edenfi
+        <a href="#top" aria-label="Edenfi home" className="flex-none">
+          <Image src="/logo-light.svg" alt="Edenfi" width={256} height={53} priority className="h-[26px] w-auto md:h-[30px]" />
         </a>
         <ul className="ml-10 hidden items-center gap-8 md:flex">
           {links.map((l) => (

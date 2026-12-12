@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { motion, useInView } from "motion/react";
 import { Apple, ArrowUpRight, GooglePlay } from "./icons";
 import { Tilt, ease } from "./ui";
 
@@ -38,12 +39,16 @@ function QR() {
 }
 
 export default function Footer() {
+  // observe the static frame, not the logo that slides inside it
+  const markFrame = useRef<HTMLDivElement>(null);
+  const markSeen = useInView(markFrame, { once: true, margin: "0px 0px -10% 0px" });
+
   return (
     <footer id="footer" className="overflow-hidden bg-black px-5 pt-24 text-white md:px-6 md:pt-[110px]">
       <div className="mx-auto max-w-[1250px]">
         <div className="grid gap-14 md:grid-cols-[1.1fr_1.5fr_1.1fr_1fr_auto] md:gap-8">
           <motion.div data-reveal initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease }}>
-            <p className="text-[40px] font-extrabold leading-none tracking-[-0.05em]">Edenfi</p>
+            <Image src="/logo-light.svg" alt="Edenfi" width={256} height={53} className="h-[38px] w-auto" />
             <p className="mt-3 text-[15px] text-white/65">United Kingdom</p>
           </motion.div>
 
@@ -106,25 +111,25 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* oversized wordmark rises letter by letter; the container is what gets observed, since the clipped letters sit outside it until they move */}
-      <motion.div
-        aria-hidden="true"
-        data-reveal initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: "0px 0px -5% 0px" }}
-        transition={{ staggerChildren: 0.07 }}
-        className="mx-auto mt-6 flex max-w-[1500px] select-none justify-center overflow-hidden pb-2 leading-[0.78]"
-      >
-        {"Edenfi".split("").map((ch, i) => (
-          <motion.span
-            key={i}
-            variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.2, ease } } }}
-            className="inline-block text-[clamp(110px,27vw,440px)] font-extrabold tracking-[-0.06em] text-transparent transition-colors duration-500 [-webkit-text-stroke:1.5px_rgba(255,255,255,.16)] hover:text-orange/25"
-          >
-            {ch}
-          </motion.span>
-        ))}
-      </motion.div>
+      {/* oversized wordmark rises out of the bottom edge. The clipping frame stays
+          put and the logo inside is what moves, otherwise the animation would
+          carry its own observed element off screen and never trigger. */}
+      <div ref={markFrame} aria-hidden="true" className="mx-auto mt-6 flex max-w-[1500px] select-none justify-center overflow-hidden pb-2">
+        <motion.div
+          data-reveal initial={{ y: "104%" }}
+          animate={markSeen ? { y: "0%" } : { y: "104%" }}
+          transition={{ duration: 1.3, ease }}
+          className="w-[92%]"
+        >
+          <Image
+            src="/logo-light.svg"
+            alt=""
+            width={256}
+            height={53}
+            className="w-full opacity-[0.13] transition-opacity duration-700 hover:opacity-[0.22]"
+          />
+        </motion.div>
+      </div>
     </footer>
   );
 }
