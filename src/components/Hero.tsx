@@ -150,7 +150,7 @@ export default function Hero() {
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 2.2 }}
             style={{ transformOrigin: "50% 100%" }}
           >
-            <Image src="/people.webp" alt="Two friends smiling at a phone together" width={2000} height={965} priority className="h-auto w-full" />
+            <Image src="/people.webp" alt="Two friends smiling at a phone together" width={2000} height={997} priority className="h-auto w-full" />
           </motion.div>
         </motion.div>
       </motion.div>
