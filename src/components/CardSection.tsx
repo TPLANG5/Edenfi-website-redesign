@@ -72,7 +72,7 @@ function EdenfiCard({ tap, step }: { tap: Tap; step: number }) {
   };
 
   return (
-    <div className="relative mt-4 w-full max-w-[310px] md:mt-6 md:max-w-[400px]" style={{ perspective: 1200 }}>
+    <div className="relative mt-5 w-full max-w-[400px] md:mt-6" style={{ perspective: 1200 }}>
       <motion.div
         ref={box}
         onMouseMove={track}
@@ -188,84 +188,86 @@ export default function CardSection() {
   const ref = useRef<HTMLElement>(null);
   const [step, setStep] = useState(0);
 
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  // the taps advance as the section travels through the viewport
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setStep(Math.min(TAPS.length - 1, Math.max(0, Math.floor(v * TAPS.length * 1.02))));
+    const t = Math.min(0.999, Math.max(0, (v - 0.16) / 0.56));
+    setStep(Math.floor(t * TAPS.length));
   });
-  const spin = useTransform(scrollYProgress, [0, 1], [-7, 7]);
-  const drift = useTransform(scrollYProgress, [0, 1], ["4%", "-4%"]);
+  const spin = useTransform(scrollYProgress, [0, 1], [-5, 5]);
+  const drift = useTransform(scrollYProgress, [0, 1], ["5%", "-5%"]);
 
   const tap = TAPS[step];
 
   return (
-    <section ref={ref} className="relative h-[300vh] bg-black md:h-[340vh]">
-      <div className="sticky top-0 flex h-[100svh] w-full items-center overflow-hidden md:h-screen">
-        <div className="mx-auto grid w-full max-w-[1250px] grid-cols-1 items-center gap-5 px-5 py-8 md:grid-cols-[1fr_1.1fr] md:gap-4 md:px-6 md:py-0">
-          <div className="order-2 text-white md:order-1">
-            <h2 className="text-balance text-[27px] font-bold leading-[1.08] tracking-[-0.035em] md:text-[clamp(38px,3.6vw,54px)]">
-              <Words text="Spend the balance | you already hold." />
-            </h2>
-            <FadeUp delay={0.2}>
-              <p className="mt-4 max-w-[460px] text-[15px] leading-[1.55] text-white/70 md:mt-6 md:text-[19px]">
-                One card across your currencies. Edenfi picks the cheapest balance to spend from, or you choose it yourself before you tap.
-              </p>
-            </FadeUp>
-            <FadeUp delay={0.3} className="mt-5 md:mt-8">
-              <a
-                href="#footer"
-                className="inline-flex h-[56px] items-center rounded-full bg-white px-7 text-[14px] font-bold text-ink transition-transform duration-300 hover:scale-[1.04]"
-              >
-                Open a free account
-              </a>
-            </FadeUp>
+    <section ref={ref} id="card" className="bg-black px-5 pb-24 pt-24 md:px-6 md:pb-[130px] md:pt-[112px]">
+      <div className="mx-auto grid w-full max-w-[1250px] grid-cols-1 items-center gap-10 md:grid-cols-[1fr_1.1fr] md:gap-4">
+        <div className="order-2 text-white md:order-1">
+          <h2 className="text-balance text-[40px] font-bold leading-[1.05] tracking-[-0.035em] md:text-[clamp(38px,3.5vw,52px)]">
+            <Words text="Spend the balance | you already hold." />
+          </h2>
+          <FadeUp delay={0.2}>
+            <p className="mt-5 max-w-[460px] text-[18px] leading-[1.5] text-white/70">
+              One card across your currencies. Edenfi picks the cheapest balance to spend from, or you choose it yourself before you tap.
+            </p>
+          </FadeUp>
+          <FadeUp delay={0.3} className="mt-8">
+            <a
+              href="#footer"
+              className="inline-flex h-[56px] items-center rounded-full bg-white px-7 text-[14px] font-bold text-ink transition-transform duration-300 hover:scale-[1.04]"
+            >
+              Open a free account
+            </a>
+          </FadeUp>
 
-            {/* an actual card, reacting to every tap */}
-            <div className="mt-6 md:mt-12">
-              <div className="min-h-[26px] md:min-h-[38px]">
-                <AnimatePresence mode="wait">
-                  <motion.p
-                    key={tap.caption}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.4, ease }}
-                    className="text-[16.5px] font-bold tracking-[-0.02em] md:text-[22px]"
-                  >
-                    {tap.caption}
-                  </motion.p>
-                </AnimatePresence>
-              </div>
-              <EdenfiCard tap={tap} step={step} />
-            </div>
-          </div>
-
-
-          {/* the photograph, cut into the petal cluster and sliced on the diagonal */}
-          <motion.div style={{ rotate: spin, y: drift }} className="order-1 mx-auto w-full max-w-[236px] md:order-2 md:max-w-none md:scale-[1.22] md:translate-x-[3%]">
-            <div className="relative aspect-square w-full">
-              {BANDS.map((band, i) => (
-                <motion.div
-                  key={band}
-                  className="absolute inset-0"
-                  style={{ clipPath: band, WebkitClipPath: band }}
-                  animate={{ x: SHIFT[step][i], y: SHIFT[step][i] * -0.45 }}
-                  transition={{ type: "spring", stiffness: 90, damping: 18 }}
+          {/* an actual card, reacting to every tap */}
+          <div className="mt-12">
+            <div className="min-h-[44px] md:min-h-[38px]">
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={tap.caption}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.4, ease }}
+                  className="text-[19px] font-bold tracking-[-0.02em] md:text-[22px]"
                 >
-                  <div className="size-full bg-[url('/card.webp')] bg-cover bg-center" style={maskStyle} />
-                </motion.div>
-              ))}
-              {/* a wash of whichever balance is paying, fading off after each tap */}
-              <motion.div
-                key={`tint-${step}`}
-                initial={{ opacity: 0.4 }}
-                animate={{ opacity: 0 }}
-                transition={{ duration: 1.2, ease }}
-                className="pointer-events-none absolute inset-0 mix-blend-color"
-                style={{ background: tap.tint, ...maskStyle }}
-              />
+                  {tap.caption}
+                </motion.p>
+              </AnimatePresence>
             </div>
-          </motion.div>
+            <EdenfiCard tap={tap} step={step} />
+          </div>
         </div>
+
+        {/* the photograph, cut into the petal cluster and sliced on the diagonal */}
+        <motion.div
+          style={{ rotate: spin, y: drift }}
+          className="order-1 mx-auto w-full max-w-[420px] md:order-2 md:max-w-none md:scale-[1.22] md:translate-x-[3%]"
+        >
+          <div className="relative aspect-square w-full">
+            {BANDS.map((band, i) => (
+              <motion.div
+                key={band}
+                className="absolute inset-0"
+                style={{ clipPath: band, WebkitClipPath: band }}
+                animate={{ x: SHIFT[step][i], y: SHIFT[step][i] * -0.45 }}
+                transition={{ type: "spring", stiffness: 90, damping: 18 }}
+              >
+                <div className="size-full bg-[url('/card.webp')] bg-cover bg-center" style={maskStyle} />
+              </motion.div>
+            ))}
+            {/* a wash of whichever balance is paying, fading off after each tap */}
+            <motion.div
+              key={`tint-${step}`}
+              initial={{ opacity: 0.4 }}
+              animate={{ opacity: 0 }}
+              transition={{ duration: 1.2, ease }}
+              className="pointer-events-none absolute inset-0 mix-blend-color"
+              style={{ background: tap.tint, ...maskStyle }}
+            />
+          </div>
+        </motion.div>
       </div>
     </section>
   );
