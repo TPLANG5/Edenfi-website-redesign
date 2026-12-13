@@ -310,11 +310,11 @@ export default function CardSection() {
       <div className="flex w-full items-center px-5 pb-24 pt-24 md:sticky md:top-0 md:h-screen md:overflow-hidden md:px-6 md:py-0">
         <div className="mx-auto grid w-full max-w-[1250px] grid-cols-1 items-center gap-10 md:grid-cols-[1fr_1.1fr] md:gap-4">
           <div className="order-2 text-white md:order-1">
-            <h2 className="text-balance text-[40px] font-bold leading-[1.05] tracking-[-0.035em] md:text-[clamp(38px,3.5vw,52px)]">
+            <h2 className="text-balance text-[32px] font-bold leading-[1.1] tracking-[-0.035em] md:text-[clamp(38px,3.5vw,52px)] md:leading-[1.05]">
               <Words text="Spend the balance | you already hold." />
             </h2>
             <FadeUp delay={0.2}>
-              <p className="mt-5 max-w-[460px] text-[18px] leading-[1.5] text-white/70">
+              <p className="mt-5 max-w-[460px] text-[16px] leading-[1.5] text-white/70 md:text-[18px]">
                 One card across your currencies. Edenfi picks the cheapest
                 balance to spend from, or you choose it yourself before you tap.
               </p>

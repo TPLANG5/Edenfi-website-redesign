@@ -43,11 +43,11 @@ export default function UseCases() {
     <section id="use-cases" className="bg-white px-5 pb-24 pt-24 md:px-6 md:pb-[130px] md:pt-[112px]">
       <div className="mx-auto max-w-[1250px]">
         <div className="flex flex-col items-start text-left md:items-center md:text-center">
-          <h2 className="text-balance text-[40px] font-bold leading-[1.05] tracking-[-0.035em] md:text-[clamp(38px,3.5vw,52px)]">
+          <h2 className="text-balance text-[32px] font-bold leading-[1.1] tracking-[-0.035em] md:text-[clamp(38px,3.5vw,52px)] md:leading-[1.05]">
             <Words text="One account. More ways to move." stagger={0.07} />
           </h2>
           <FadeUp delay={0.15}>
-            <p className="mt-5 max-w-[380px] text-[18px] leading-snug text-[#3d3d3d]">Invest, connect, travel and manage your money globally with Edenfi.</p>
+            <p className="mt-5 max-w-[380px] text-[16px] leading-[1.5] text-[#3d3d3d] md:text-[18px] md:leading-snug">Invest, connect, travel and manage your money globally with Edenfi.</p>
           </FadeUp>
           <FadeUp delay={0.25} className="mt-7">
             <PillLink href="#footer">Open a free account</PillLink>

@@ -106,11 +106,11 @@ export default function Ecosystem() {
   return (
     <section id="ecosystem" className="bg-white px-5 pb-24 pt-24 md:px-6 md:pb-[130px] md:pt-[112px]">
       <div className="mx-auto max-w-[1250px]">
-        <h2 className="text-[40px] font-bold leading-[1.05] tracking-[-0.035em] md:text-[clamp(38px,3.5vw,52px)]">
+        <h2 className="text-[32px] font-bold leading-[1.1] tracking-[-0.035em] md:text-[clamp(38px,3.5vw,52px)] md:leading-[1.05]">
           <Words text="One Financial Ecosystem" />
         </h2>
         <FadeUp delay={0.15}>
-          <p className="mt-5 max-w-[360px] text-[18px] leading-snug text-[#3d3d3d]">Everything you need to move money globally is available here</p>
+          <p className="mt-5 max-w-[360px] text-[16px] leading-[1.5] text-[#3d3d3d] md:text-[18px] md:leading-snug">Everything you need to move money globally is available here</p>
         </FadeUp>
         <FadeUp delay={0.25} className="mt-7">
           <PillLink href="#footer">Open a free account</PillLink>

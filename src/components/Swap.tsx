@@ -215,11 +215,11 @@ export default function Swap() {
     <section id="swap" className="bg-paper px-5 pb-24 pt-24 md:px-6 md:pb-[130px] md:pt-[112px]">
       <div className="mx-auto max-w-[1250px]">
         <div className="flex flex-col items-start text-left md:items-center md:text-center">
-          <h2 className="text-[40px] font-bold leading-[1.05] tracking-[-0.035em] md:text-[clamp(38px,3.5vw,52px)]">
+          <h2 className="text-[32px] font-bold leading-[1.1] tracking-[-0.035em] md:text-[clamp(38px,3.5vw,52px)] md:leading-[1.05]">
             <ScrubWords text="Digital money. Made simple" />
           </h2>
           <FadeUp delay={0.1}>
-            <p className="mt-5 max-w-[520px] text-[18px] leading-[1.5] text-[#3d3d3d]">Swap between stablecoins and local currency in a few taps, at a rate you agree to first.</p>
+            <p className="mt-5 max-w-[520px] text-[16px] leading-[1.5] text-[#3d3d3d] md:text-[18px]">Swap between stablecoins and local currency in a few taps, at a rate you agree to first.</p>
           </FadeUp>
           <FadeUp delay={0.2} className="mt-7">
             <PillLink href="#footer">Open a free account</PillLink>

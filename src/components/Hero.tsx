@@ -113,7 +113,7 @@ export default function Hero() {
         style={{ y: textY, opacity: textOpacity }}
         className="relative z-10 mx-auto flex max-w-[960px] flex-col items-center px-5 pt-32 text-center text-white md:absolute md:inset-x-0 md:top-[19%] md:pt-0"
       >
-        <h1 className="text-balance text-[44px] font-bold leading-[1.1] tracking-[-0.035em] [text-shadow:0_2px_30px_rgba(10,60,120,.22)] md:text-[clamp(44px,4.5vw,72px)]">
+        <h1 className="text-balance text-[38px] font-bold leading-[1.1] tracking-[-0.035em] [text-shadow:0_2px_30px_rgba(10,60,120,.22)] md:text-[clamp(44px,4.5vw,72px)]">
           <Words text="One platform. Every way to | move money." delay={0.35} immediate />
         </h1>
         <motion.p
