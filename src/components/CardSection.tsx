@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import { FadeUp, Words, ease } from "./ui";
 
 /** Four taps in four places, each showing which balance the card reached for. */
@@ -11,8 +12,6 @@ const TAPS = [
   { caption: "Online in dollars, your USD.", place: "Subscription, online", amount: "$18.00", code: "USD", from: "Dollar balance", note: "Billed in dollars, paid in dollars", tint: "#e98438" },
   { caption: "No Euros? It converts from USDT.", place: "Dinner, Lisbon", amount: "€36.50", code: "EUR", from: "USDT, converted", note: "Rate on screen before you tap", tint: "#35c0e0" },
 ] as const;
-
-const CODES = ["NGN", "GBP", "USD", "EUR"] as const;
 
 // The petal cluster from the design: three stadium shapes stacked on a diagonal
 // with loose circles around them, used as an alpha mask over the photograph.
@@ -50,6 +49,141 @@ const SHIFT = [
   [8, -18, 20],
 ];
 
+
+type Tap = (typeof TAPS)[number];
+
+/** The Edenfi card, tilting to the pointer and reacting to each tap. */
+function EdenfiCard({ tap, step }: { tap: Tap; step: number }) {
+  const box = useRef<HTMLDivElement>(null);
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const rotY = useSpring(useTransform(px, [-0.5, 0.5], [-14, 14]), { stiffness: 140, damping: 18 });
+  const rotX = useSpring(useTransform(py, [-0.5, 0.5], [10, -10]), { stiffness: 140, damping: 18 });
+
+  const track = (e: React.MouseEvent) => {
+    const r = box.current?.getBoundingClientRect();
+    if (!r) return;
+    px.set((e.clientX - r.left) / r.width - 0.5);
+    py.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const reset = () => {
+    px.set(0);
+    py.set(0);
+  };
+
+  return (
+    <div className="relative mt-4 w-full max-w-[310px] md:mt-6 md:max-w-[400px]" style={{ perspective: 1200 }}>
+      <motion.div
+        ref={box}
+        onMouseMove={track}
+        onMouseLeave={reset}
+        style={{ rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }}
+        animate={{ y: [0, -7, 0] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        className="relative aspect-[1.586] w-full overflow-hidden rounded-[20px] border border-white/10 bg-[linear-gradient(145deg,#232323_0%,#0b0b0b_55%,#141414_100%)] shadow-[0_40px_70px_-30px_rgba(0,0,0,.9)]"
+      >
+        {/* the balance in play bleeds into the card */}
+        <motion.div
+          className="pointer-events-none absolute -left-10 -top-16 size-56 rounded-full blur-3xl"
+          animate={{ backgroundColor: tap.tint, opacity: 0.26 }}
+          transition={{ duration: 0.8, ease }}
+        />
+        {/* a sheen crosses the card on every tap */}
+        <motion.div
+          key={`sheen-${step}`}
+          initial={{ x: "-120%" }}
+          animate={{ x: "160%" }}
+          transition={{ duration: 1.1, ease: "easeInOut" }}
+          className="pointer-events-none absolute inset-y-0 w-2/5 -skew-x-12 bg-gradient-to-r from-transparent via-white/18 to-transparent"
+        />
+
+        <div className="relative flex h-full flex-col justify-between p-5 md:p-6">
+          <div className="flex items-start justify-between">
+            <div className="flex items-center gap-3">
+              {/* chip */}
+              <div className="h-[26px] w-[34px] rounded-[5px] bg-[linear-gradient(135deg,#e7c67a,#b4894a_45%,#f0d79a)]">
+                <div className="mx-auto mt-[7px] h-[12px] w-[22px] rounded-[2px] border border-black/25" />
+              </div>
+              {/* contactless */}
+              <svg viewBox="0 0 24 24" className="size-[18px] text-white/55" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <path d="M8 8.5a5 5 0 010 7M11.5 6a8.5 8.5 0 010 12M15 3.5a12 12 0 010 17" />
+              </svg>
+            </div>
+            <Image src="/logo-light.svg" alt="" width={256} height={53} className="h-[15px] w-auto opacity-90" />
+          </div>
+
+          <div>
+            <p className="text-[14px] tracking-[0.12em] text-white/80">•••• •••• •••• 4417</p>
+            <div className="mt-3 flex items-end justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[9px] uppercase tracking-[0.18em] text-white/40">Spending from</p>
+                <div className="h-[19px] overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.p
+                      key={tap.from}
+                      initial={{ y: 19 }}
+                      animate={{ y: 0 }}
+                      exit={{ y: -19 }}
+                      transition={{ duration: 0.4, ease }}
+                      className="truncate text-[13.5px] font-semibold text-white"
+                    >
+                      {tap.from}
+                    </motion.p>
+                  </AnimatePresence>
+                </div>
+              </div>
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={tap.code}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.35, ease }}
+                  className="flex-none rounded-full px-3 py-[5px] text-[11px] font-bold text-white"
+                  style={{ backgroundColor: tap.tint }}
+                >
+                  {tap.code}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* the approval lifts off the card as it is tapped */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={tap.place}
+          initial={{ opacity: 0, y: 18, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -16, scale: 0.95 }}
+          transition={{ type: "spring", stiffness: 300, damping: 24 }}
+          className="absolute -right-2 -top-5 flex items-center gap-2.5 rounded-full border border-white/15 bg-black/80 py-2 pl-2.5 pr-4 backdrop-blur-md md:-right-6"
+        >
+          <span className="flex size-6 items-center justify-center rounded-full" style={{ backgroundColor: tap.tint }}>
+            <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7" />
+            </svg>
+          </span>
+          <span className="text-[12.5px] text-white/70">{tap.place}</span>
+          <span className="text-[13.5px] font-bold tabular-nums text-white">{tap.amount}</span>
+        </motion.div>
+      </AnimatePresence>
+
+      {/* contact ripple at the moment of the tap */}
+      <motion.span
+        key={`ring-${step}`}
+        initial={{ opacity: 0.5, scale: 0.5 }}
+        animate={{ opacity: 0, scale: 2.2 }}
+        transition={{ duration: 1.3, ease }}
+        className="pointer-events-none absolute left-[12%] top-[22%] size-20 rounded-full border-2"
+        style={{ borderColor: tap.tint }}
+      />
+      <p className="mt-4 text-[11.5px] text-white/40">{tap.note}</p>
+    </div>
+  );
+}
+
 export default function CardSection() {
   const ref = useRef<HTMLElement>(null);
   const [step, setStep] = useState(0);
@@ -66,17 +200,17 @@ export default function CardSection() {
   return (
     <section ref={ref} className="relative h-[300vh] bg-black md:h-[340vh]">
       <div className="sticky top-0 flex h-[100svh] w-full items-center overflow-hidden md:h-screen">
-        <div className="mx-auto grid w-full max-w-[1250px] grid-cols-1 items-center gap-10 px-5 py-16 md:grid-cols-[1fr_1.1fr] md:gap-4 md:px-6 md:py-0">
+        <div className="mx-auto grid w-full max-w-[1250px] grid-cols-1 items-center gap-5 px-5 py-8 md:grid-cols-[1fr_1.1fr] md:gap-4 md:px-6 md:py-0">
           <div className="order-2 text-white md:order-1">
-            <h2 className="text-balance text-[34px] font-bold leading-[1.06] tracking-[-0.035em] md:text-[clamp(38px,3.6vw,54px)]">
+            <h2 className="text-balance text-[27px] font-bold leading-[1.08] tracking-[-0.035em] md:text-[clamp(38px,3.6vw,54px)]">
               <Words text="Spend the balance | you already hold." />
             </h2>
             <FadeUp delay={0.2}>
-              <p className="mt-6 max-w-[460px] text-[17px] leading-[1.6] text-white/70 md:text-[19px]">
+              <p className="mt-4 max-w-[460px] text-[15px] leading-[1.55] text-white/70 md:mt-6 md:text-[19px]">
                 One card across your currencies. Edenfi picks the cheapest balance to spend from, or you choose it yourself before you tap.
               </p>
             </FadeUp>
-            <FadeUp delay={0.3} className="mt-8">
+            <FadeUp delay={0.3} className="mt-5 md:mt-8">
               <a
                 href="#footer"
                 className="inline-flex h-[56px] items-center rounded-full bg-white px-7 text-[14px] font-bold text-ink transition-transform duration-300 hover:scale-[1.04]"
@@ -85,9 +219,9 @@ export default function CardSection() {
               </a>
             </FadeUp>
 
-            {/* the part that moves as you scroll */}
-            <div className="mt-10 md:mt-14">
-              <div className="min-h-[56px] md:min-h-[40px]">
+            {/* an actual card, reacting to every tap */}
+            <div className="mt-6 md:mt-12">
+              <div className="min-h-[26px] md:min-h-[38px]">
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={tap.caption}
@@ -95,60 +229,19 @@ export default function CardSection() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.4, ease }}
-                    className="text-[19px] font-bold tracking-[-0.02em] md:text-[22px]"
+                    className="text-[16.5px] font-bold tracking-[-0.02em] md:text-[22px]"
                   >
                     {tap.caption}
                   </motion.p>
                 </AnimatePresence>
               </div>
-
-              <div className="mt-5 max-w-[430px]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={tap.place}
-                    initial={{ opacity: 0, y: 20, scale: 0.97 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -14, scale: 0.98 }}
-                    transition={{ type: "spring", stiffness: 280, damping: 26 }}
-                    className="rounded-[20px] border border-white/12 bg-white/[0.06] p-4 backdrop-blur-md"
-                  >
-                    <div className="flex items-baseline justify-between gap-3">
-                      <p className="text-[14.5px] font-bold">{tap.place}</p>
-                      <p className="text-[18px] font-bold tabular-nums">{tap.amount}</p>
-                    </div>
-                    <div className="mt-3 flex items-center gap-2">
-                      <span className="size-2 flex-none rounded-full" style={{ background: tap.tint }} />
-                      <p className="text-[12.5px] text-white/75">
-                        from your <span className="font-semibold text-white">{tap.from}</span>
-                      </p>
-                    </div>
-                    <p className="mt-1.5 text-[11.5px] text-white/45">{tap.note}</p>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              <div className="mt-4 flex max-w-[430px] gap-2">
-                {CODES.map((c) => {
-                  const live = c === tap.code;
-                  return (
-                    <motion.span
-                      key={c}
-                      animate={{ opacity: live ? 1 : 0.4, scale: live ? 1.04 : 1 }}
-                      transition={{ duration: 0.35, ease }}
-                      className={`flex-1 rounded-full border py-1.5 text-center text-[11.5px] font-bold ${
-                        live ? "border-orange bg-orange text-white" : "border-white/20 text-white/70"
-                      }`}
-                    >
-                      {c}
-                    </motion.span>
-                  );
-                })}
-              </div>
+              <EdenfiCard tap={tap} step={step} />
             </div>
           </div>
 
+
           {/* the photograph, cut into the petal cluster and sliced on the diagonal */}
-          <motion.div style={{ rotate: spin, y: drift }} className="order-1 mx-auto w-full max-w-[520px] md:order-2 md:max-w-none md:scale-[1.22] md:translate-x-[3%]">
+          <motion.div style={{ rotate: spin, y: drift }} className="order-1 mx-auto w-full max-w-[236px] md:order-2 md:max-w-none md:scale-[1.22] md:translate-x-[3%]">
             <div className="relative aspect-square w-full">
               {BANDS.map((band, i) => (
                 <motion.div
