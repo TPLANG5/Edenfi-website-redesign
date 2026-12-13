@@ -40,9 +40,9 @@ function Photo({ src, alt, delay }: { src: string; alt: string; delay: number })
 
 export default function UseCases() {
   return (
-    <section id="use-cases" className="bg-white px-5 pb-28 pt-24 md:px-6 md:pb-[140px] md:pt-[120px]">
+    <section id="use-cases" className="bg-white px-5 pb-24 pt-24 md:px-6 md:pb-[130px] md:pt-[112px]">
       <div className="mx-auto max-w-[1250px]">
-        <div className="flex flex-col items-center text-center">
+        <div className="flex flex-col items-start text-left md:items-center md:text-center">
           <h2 className="text-balance text-[40px] font-bold leading-[1.05] tracking-[-0.035em] md:text-[clamp(38px,3.5vw,52px)]">
             <Words text="One account. More ways to move." stagger={0.07} />
           </h2>

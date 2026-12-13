@@ -15,7 +15,7 @@ const cols = [
 function QR() {
   return (
     <Tilt max={7}>
-      <div className="relative size-[210px] overflow-hidden rounded-[28px] bg-white p-3 md:size-[249px]">
+      <div className="relative size-[200px] overflow-hidden rounded-[28px] bg-white p-3">
         <Image src="/qr.svg" alt="QR code to download the Edenfi app" width={400} height={400} className="size-full rounded-[18px]" />
         {/* scanning beam */}
         <div className="scan-line pointer-events-none absolute inset-x-3 h-[3px] rounded-full bg-orange shadow-[0_0_18px_4px_rgba(233,132,56,.65)]" />
@@ -62,10 +62,10 @@ export default function Footer() {
               transition={{ duration: 0.9, ease, delay: 0.1 + ci * 0.1 }}
             >
               <p className="text-[15px] font-bold">{c.title}</p>
-              <ul className="mt-5 space-y-4">
+              <ul className="mt-4 space-y-0 md:mt-5 md:space-y-4">
                 {c.links.map((l) => (
                   <li key={l}>
-                    <a href="#top" className="group inline-flex items-center gap-1.5 text-[15px] text-white/65 transition-all duration-300 hover:translate-x-1 hover:text-white">
+                    <a href="#top" className="group inline-flex min-h-[44px] items-center gap-1.5 text-[15px] text-white/65 transition-all duration-300 hover:translate-x-1 hover:text-white md:min-h-0">
                       {l}
                       <ArrowUpRight className="size-3.5 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
                     </a>
@@ -82,8 +82,10 @@ export default function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 1, ease, delay: 0.3 }}
           >
-            <QR />
-            <div className="mt-5 flex w-[210px] flex-col gap-3 md:w-[249px]">
+            <div className="max-md:hidden">
+              <QR />
+            </div>
+            <div className="flex w-full flex-col gap-3 md:mt-5 md:w-[200px]">
               <a
                 href="#top"
                 className="flex h-[56px] shrink-0 items-center justify-center gap-2.5 rounded-2xl bg-[#1c1c1c] text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-[#2a2a2a]"
@@ -104,7 +106,7 @@ export default function Footer() {
 
         <div className="mt-20 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-7 text-[13px] text-white/50">
           <p>© 2026 Edenfi. All rights reserved.</p>
-          <a href="#top" className="group inline-flex items-center gap-1.5 transition-colors hover:text-white">
+          <a href="#top" className="group inline-flex min-h-[44px] items-center gap-1.5 transition-colors hover:text-white">
             Back to top
             <ArrowUpRight className="size-3.5 -rotate-45 transition-transform duration-300 group-hover:-translate-y-0.5" />
           </a>

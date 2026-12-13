@@ -167,7 +167,7 @@ export default function Hero() {
         delay={1.7}
         bob={0}
         every={5200}
-        className="left-4 right-4 top-[57%] md:right-auto md:left-[5.65%] md:top-[59.5%]"
+        className="left-4 right-4 top-[76%] md:right-auto md:left-[5.65%] md:top-[59.5%]"
         notes={[
           { title: "Withdrawal successful", body: "Your ₦100,000 withdrawal to your bank account was successful" },
           { title: "Payment received", body: "You received $2,400.00 in your USD account" },

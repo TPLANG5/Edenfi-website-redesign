@@ -78,14 +78,14 @@ function Dialog({ onClose }: { onClose: () => void }) {
           Get the Edenfi app
         </h2>
 
-        <div className="mt-8 flex flex-col items-center gap-8 md:mt-12 md:flex-row md:gap-12">
+        <div className="mt-6 flex flex-col items-center gap-7 md:mt-8 md:flex-row md:gap-10">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, ease, delay: 0.12 }}
             className="relative flex-none"
           >
-            <Image src="/qr.svg" alt="QR code to download the Edenfi app" width={400} height={400} className="size-[200px] md:size-[260px]" />
+            <Image src="/qr.svg" alt="QR code to download the Edenfi app" width={400} height={400} className="size-[160px] md:size-[200px]" />
             <div className="scan-line pointer-events-none absolute inset-x-0 h-[3px] rounded-full bg-orange/80 shadow-[0_0_16px_3px_rgba(233,132,56,.55)]" />
           </motion.div>
 

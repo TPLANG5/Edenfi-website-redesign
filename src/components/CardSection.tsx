@@ -180,7 +180,7 @@ function EdenfiCard({ tap, step }: { tap: Tap; step: number }) {
             </p>
             <div className="mt-3 flex items-end justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[9px] uppercase tracking-[0.18em] text-white/40">
+                <p className="text-[11px] uppercase tracking-[0.16em] text-white/45">
                   Spending from
                 </p>
                 <div className="h-[19px] overflow-hidden">
@@ -259,7 +259,7 @@ function EdenfiCard({ tap, step }: { tap: Tap; step: number }) {
         className="pointer-events-none absolute left-[12%] top-[22%] size-20 rounded-full border-2"
         style={{ borderColor: tap.tint }}
       />
-      <p className="mt-4 text-[11.5px] text-white/40">{tap.note}</p>
+      <p className="mt-4 text-[13px] text-white/45">{tap.note}</p>
     </div>
   );
 }

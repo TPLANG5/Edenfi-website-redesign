@@ -70,7 +70,7 @@ function Widget() {
                 role="tab"
                 aria-selected={tab === t}
                 onClick={() => setTab(t)}
-                className={`relative rounded-full px-5 py-2 text-[13px] font-semibold transition-colors ${tab === t ? "text-white" : "text-[#222]"}`}
+                className={`relative inline-flex h-11 items-center rounded-full px-5 text-[13px] font-semibold transition-colors ${tab === t ? "text-white" : "text-[#222]"}`}
               >
                 {tab === t && (
                   <motion.span layoutId="pill" className="absolute inset-0 rounded-full bg-black" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
@@ -141,7 +141,7 @@ function Widget() {
                 key={f}
                 onClick={() => setFiat(f)}
                 aria-pressed={fiat === f}
-                className={`rounded-full px-4 py-2 text-[12.5px] font-semibold transition-all duration-300 ${fiat === f ? "scale-105 bg-black text-white" : "bg-white text-[#222] hover:bg-white/60"}`}
+                className={`inline-flex h-11 items-center rounded-full px-4 text-[12.5px] font-semibold transition-all duration-300 ${fiat === f ? "scale-105 bg-black text-white" : "bg-white text-[#222] hover:bg-white/60"}`}
               >
                 {f}
               </button>
@@ -214,7 +214,7 @@ export default function Swap() {
   return (
     <section id="swap" className="bg-paper px-5 pb-24 pt-24 md:px-6 md:pb-[130px] md:pt-[112px]">
       <div className="mx-auto max-w-[1250px]">
-        <div className="flex flex-col items-center text-center">
+        <div className="flex flex-col items-start text-left md:items-center md:text-center">
           <h2 className="text-[40px] font-bold leading-[1.05] tracking-[-0.035em] md:text-[clamp(38px,3.5vw,52px)]">
             <ScrubWords text="Digital money. Made simple" />
           </h2>
