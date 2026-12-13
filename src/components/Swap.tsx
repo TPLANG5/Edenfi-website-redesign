@@ -219,7 +219,7 @@ export default function Swap() {
             <ScrubWords text="Digital money. Made simple" />
           </h2>
           <FadeUp delay={0.1}>
-            <p className="mt-5 max-w-[520px] text-[18px] leading-[1.5] text-[#3d3d3d]">Hold your money as stablecoins, then turn it into the currency you need, only when you need it.</p>
+            <p className="mt-5 max-w-[520px] text-[18px] leading-[1.5] text-[#3d3d3d]">Swap between stablecoins and local currency in a few taps, at a rate you agree to first.</p>
           </FadeUp>
           <FadeUp delay={0.2} className="mt-7">
             <PillLink href="#footer">Open a free account</PillLink>
