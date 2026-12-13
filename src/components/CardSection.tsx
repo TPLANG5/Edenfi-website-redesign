@@ -72,7 +72,7 @@ function EdenfiCard({ tap, step }: { tap: Tap; step: number }) {
   };
 
   return (
-    <div className="relative mt-4 w-full max-w-[310px] md:mt-6 md:max-w-[400px]" style={{ perspective: 1200 }}>
+    <div className="relative mt-4 w-full max-w-[min(310px,34vh)] md:mt-[clamp(10px,1.8vh,24px)] md:max-w-[clamp(250px,34vh,400px)]" style={{ perspective: 1200 }}>
       <motion.div
         ref={box}
         onMouseMove={track}
@@ -200,17 +200,17 @@ export default function CardSection() {
   return (
     <section ref={ref} className="relative h-[300vh] bg-black md:h-[340vh]">
       <div className="sticky top-0 flex h-[100svh] w-full items-center overflow-hidden md:h-screen">
-        <div className="mx-auto grid w-full max-w-[1250px] grid-cols-1 items-center gap-5 px-5 py-8 md:grid-cols-[1fr_1.1fr] md:gap-4 md:px-6 md:py-0">
+        <div className="mx-auto grid w-full max-w-[1250px] grid-cols-1 items-center gap-[clamp(10px,2vh,20px)] px-5 py-[clamp(18px,3.5vh,32px)] md:grid-cols-[1fr_1.1fr] md:gap-4 md:px-6 md:pb-[130px] md:pt-[112px]">
           <div className="order-2 text-white md:order-1">
-            <h2 className="text-balance text-[27px] font-bold leading-[1.08] tracking-[-0.035em] md:text-[clamp(38px,3.6vw,54px)]">
+            <h2 className="text-balance text-[clamp(21px,3.3vh,27px)] font-bold leading-[1.08] tracking-[-0.035em] md:text-[clamp(30px,4.3vh,54px)]">
               <Words text="Spend the balance | you already hold." />
             </h2>
             <FadeUp delay={0.2}>
-              <p className="mt-4 max-w-[460px] text-[15px] leading-[1.55] text-white/70 md:mt-6 md:text-[19px]">
+              <p className="mt-[clamp(8px,1.6vh,16px)] max-w-[460px] text-[clamp(13px,1.9vh,15px)] leading-[1.55] text-white/70 md:mt-[clamp(10px,2.1vh,24px)] md:text-[clamp(15px,2vh,19px)]">
                 One card across your currencies. Edenfi picks the cheapest balance to spend from, or you choose it yourself before you tap.
               </p>
             </FadeUp>
-            <FadeUp delay={0.3} className="mt-5 md:mt-8">
+            <FadeUp delay={0.3} className="mt-[clamp(10px,1.8vh,20px)] md:mt-[clamp(12px,2.6vh,32px)]">
               <a
                 href="#footer"
                 className="inline-flex h-[56px] items-center rounded-full bg-white px-7 text-[14px] font-bold text-ink transition-transform duration-300 hover:scale-[1.04]"
@@ -220,7 +220,7 @@ export default function CardSection() {
             </FadeUp>
 
             {/* an actual card, reacting to every tap */}
-            <div className="mt-6 md:mt-12">
+            <div className="mt-[clamp(10px,2.2vh,24px)] md:mt-[clamp(14px,3.4vh,48px)]">
               <div className="min-h-[26px] md:min-h-[38px]">
                 <AnimatePresence mode="wait">
                   <motion.p
@@ -241,7 +241,7 @@ export default function CardSection() {
 
 
           {/* the photograph, cut into the petal cluster and sliced on the diagonal */}
-          <motion.div style={{ rotate: spin, y: drift }} className="order-1 mx-auto w-full max-w-[236px] md:order-2 md:max-w-none md:scale-[1.22] md:translate-x-[3%]">
+          <motion.div style={{ rotate: spin, y: drift }} className="order-1 mx-auto w-full max-w-[min(236px,25vh)] md:order-2 md:max-w-[min(100%,calc(100vh-300px))] md:scale-[1.22] md:translate-x-[3%]">
             <div className="relative aspect-square w-full">
               {BANDS.map((band, i) => (
                 <motion.div
