@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import { FadeUp, Words, ease } from "./ui";
 
@@ -188,12 +188,20 @@ export default function CardSection() {
   const ref = useRef<HTMLElement>(null);
   const [step, setStep] = useState(0);
 
-  // the taps advance as the section travels through the viewport
+  // Scroll picks the city, but the card only moves one city at a time and holds each
+  // one long enough to read, so a fast scroll never blurs past Lagos.
+  const target = useRef(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   useMotionValueEvent(scrollYProgress, "change", (v) => {
-    const t = Math.min(0.999, Math.max(0, (v - 0.16) / 0.56));
-    setStep(Math.floor(t * TAPS.length));
+    const t = Math.min(0.999, Math.max(0, (v - 0.34) / 0.42));
+    target.current = Math.floor(t * TAPS.length);
   });
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setStep((cur) => (cur === target.current ? cur : cur + Math.sign(target.current - cur)));
+    }, 900);
+    return () => window.clearInterval(id);
+  }, []);
   const spin = useTransform(scrollYProgress, [0, 1], [-5, 5]);
   const drift = useTransform(scrollYProgress, [0, 1], ["5%", "-5%"]);
 
